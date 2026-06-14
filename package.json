@@ -1,14 +1,24 @@
 {
   "name": "ai-news-daily",
-  "version": "1.0.0",
-  "description": "毎朝のAI最新情報を取得してHTMLダッシュボードを生成する",
+  "version": "2.0.0",
+  "description": "毎朝のAI最新情報を取得して Vite + React + Tailwind のダッシュボードを生成する",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "config": "node config-server.mjs",
-    "open": "node build.mjs && start dist/index.html"
+    "fetch": "node fetch-data.mjs",
+    "dev": "node fetch-data.mjs && vite",
+    "build": "node fetch-data.mjs && vite build",
+    "preview": "vite preview",
+    "config": "node config-server.mjs"
   },
   "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "rss-parser": "^3.13.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.0.0",
+    "vite": "^7.0.0"
   }
 }
