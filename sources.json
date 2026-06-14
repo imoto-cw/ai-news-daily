@@ -7,10 +7,9 @@
     { "id": "digest", "label": "🤖 今日のAIダイジェスト" },
     { "id": "jp-news", "label": "📰 国内ニュース" },
     { "id": "global-news", "label": "🌐 海外ニュース" },
-    { "id": "newsletter", "label": "✉️ ニュースレター" },
     { "id": "youtube", "label": "▶️ YouTube" },
     { "id": "dev", "label": "💻 開発トレンド" },
-    { "id": "x-links", "label": "𝕏 注目アカウント (リンク)" }
+    { "id": "x-links", "label": "𝕏 注目アカウント" }
   ],
   "sources": [
     {
@@ -37,15 +36,6 @@
       "type": "rss",
       "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
       "enabled": true
-    },
-    {
-      "id": "layerx-newsletter",
-      "name": "LayerX AI・LLM Newsletter",
-      "category": "newsletter",
-      "type": "rss",
-      "url": "https://layerxnews.substack.com/feed",
-      "enabled": false,
-      "note": "招待制(invite-only)のため公開RSSが取得できずデフォルトOFF。購読者として別途取得する場合のみ有効化。"
     },
     {
       "id": "yt-ai-saborou",
@@ -101,24 +91,29 @@
       "name": "Reddit r/LocalLLaMA",
       "category": "dev",
       "type": "reddit",
-      "url": "https://www.reddit.com/r/LocalLLaMA/top.json?t=day&limit=15",
-      "enabled": false,
-      "note": "Redditはクラウド(GitHub Actions)のIPから403で取得できないことが多いためデフォルトOFF。ローカル実行なら有効化可。"
+      "subreddit": "LocalLLaMA",
+      "t": "day",
+      "url": "https://www.reddit.com/r/LocalLLaMA/",
+      "enabled": true,
+      "note": "取得には REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET (無料Redditアプリ) が必要。"
     },
     {
       "id": "reddit-machinelearning",
       "name": "Reddit r/MachineLearning",
       "category": "dev",
       "type": "reddit",
-      "url": "https://www.reddit.com/r/MachineLearning/top.json?t=day&limit=15",
-      "enabled": false,
-      "note": "上記と同じ理由でデフォルトOFF。"
+      "subreddit": "MachineLearning",
+      "t": "day",
+      "url": "https://www.reddit.com/r/MachineLearning/",
+      "enabled": true,
+      "note": "取得には REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET が必要。"
     },
     {
       "id": "x-chatgptlb",
       "name": "ChatGPT研究所",
       "category": "x-links",
-      "type": "link",
+      "type": "twitter",
+      "username": "ctgptlb",
       "url": "https://x.com/ctgptlb",
       "enabled": true
     },
@@ -126,7 +121,8 @@
       "id": "x-itm-aiplus",
       "name": "ITmedia AI+ (X)",
       "category": "x-links",
-      "type": "link",
+      "type": "twitter",
+      "username": "itm_aiplus",
       "url": "https://x.com/itm_aiplus",
       "enabled": true
     },
@@ -134,7 +130,8 @@
       "id": "x-suguru",
       "name": "すぐるくん",
       "category": "x-links",
-      "type": "link",
+      "type": "twitter",
+      "username": "SuguruKun_ai",
       "url": "https://x.com/SuguruKun_ai",
       "enabled": true
     },
@@ -142,7 +139,8 @@
       "id": "x-tetumemo",
       "name": "テツメモ",
       "category": "x-links",
-      "type": "link",
+      "type": "twitter",
+      "username": "tetumemo",
       "url": "https://x.com/tetumemo",
       "enabled": true
     },
@@ -150,7 +148,8 @@
       "id": "x-genai-topic",
       "name": "ジェネトピ",
       "category": "x-links",
-      "type": "link",
+      "type": "twitter",
+      "username": "genai_topic",
       "url": "https://x.com/genai_topic",
       "enabled": true
     }

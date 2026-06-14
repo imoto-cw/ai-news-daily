@@ -198,14 +198,14 @@ function Digest({ digest }) {
 }
 
 function CategorySection({ cat, sources, query }) {
-  const isLinks = cat.id === "x-links";
-
   // 検索フィルタ適用後に表示する内容を計算
   const prepared = sources
     .map((s) => {
-      if (s.type === "link") {
+      // items が null = リンク表示（link型 / 認証情報のない twitter・reddit）
+      const linkMode = s.items == null;
+      if (linkMode) {
         const hit = !query || s.name.toLowerCase().includes(query);
-        return { ...s, _items: null, _show: hit };
+        return { ...s, _items: null, _linkMode: true, _show: hit };
       }
       const items = (s.items || []).filter(
         (it) =>
@@ -213,20 +213,30 @@ function CategorySection({ cat, sources, query }) {
           (it.title || "").toLowerCase().includes(query) ||
           (it.summary || "").toLowerCase().includes(query)
       );
-      return { ...s, _items: items, _show: items.length > 0 || (!query && !s.ok) };
+      return { ...s, _items: items, _linkMode: false, _show: items.length > 0 || (!query && !s.ok) };
     })
     .filter((s) => s._show);
 
   if (!prepared.length) return null;
+
+  const cards = prepared.filter((s) => !s._linkMode);
+  const links = prepared.filter((s) => s._linkMode);
 
   return (
     <section className="mb-8">
       <h2 className="mb-3 border-l-4 border-indigo-500 pl-2.5 text-base font-bold">
         {cat.label}
       </h2>
-      {isLinks ? (
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
-          {prepared.map((s) => (
+      {cards.length > 0 ? (
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+          {cards.map((s) => (
+            <SourceCard key={s.id} source={s} />
+          ))}
+        </div>
+      ) : null}
+      {links.length > 0 ? (
+        <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
+          {links.map((s) => (
             <a
               key={s.id}
               href={s.url}
@@ -238,31 +248,39 @@ function CategorySection({ cat, sources, query }) {
             </a>
           ))}
         </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-          {prepared.map((s) => (
-            <SourceCard key={s.id} source={s} />
-          ))}
-        </div>
-      )}
+      ) : null}
     </section>
   );
 }
 
 function SourceCard({ source }) {
+  const items = source._items;
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">{source.name}</h3>
+        <h3 className="text-sm font-semibold">
+          {source.url ? (
+            <a
+              href={source.url}
+              target="_blank"
+              rel="noopener"
+              className="hover:text-indigo-500"
+            >
+              {source.name}
+            </a>
+          ) : (
+            source.name
+          )}
+        </h3>
         {!source.ok ? (
           <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-medium text-rose-500">
             取得失敗
           </span>
         ) : null}
       </div>
-      {source._items?.length ? (
+      {items?.length ? (
         <ul className="divide-y divide-slate-100 dark:divide-slate-800">
-          {source._items.map((it, i) => (
+          {items.map((it, i) => (
             <li key={i} className="py-2 first:pt-0 last:pb-0">
               <a
                 href={it.link}
@@ -283,6 +301,15 @@ function SourceCard({ source }) {
             </li>
           ))}
         </ul>
+      ) : source.url ? (
+        <a
+          href={source.url}
+          target="_blank"
+          rel="noopener"
+          className="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+        >
+          プロフィール / サイトを開く →
+        </a>
       ) : (
         <p className="text-xs text-slate-400">記事がありません</p>
       )}
