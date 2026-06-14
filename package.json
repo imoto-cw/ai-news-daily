@@ -1,0 +1,14 @@
+{
+  "name": "ai-news-daily",
+  "version": "1.0.0",
+  "description": "毎朝のAI最新情報を取得してHTMLダッシュボードを生成する",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "config": "node config-server.mjs",
+    "open": "node build.mjs && start dist/index.html"
+  },
+  "dependencies": {
+    "rss-parser": "^3.13.0"
+  }
+}

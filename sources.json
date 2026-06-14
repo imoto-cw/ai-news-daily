@@ -1,0 +1,158 @@
+{
+  "title": "AI Morning News",
+  "subtitle": "毎朝のAI最新情報ダッシュボード",
+  "timezone": "Asia/Tokyo",
+  "maxItemsPerSource": 8,
+  "categories": [
+    { "id": "digest", "label": "🤖 今日のAIダイジェスト" },
+    { "id": "jp-news", "label": "📰 国内ニュース" },
+    { "id": "global-news", "label": "🌐 海外ニュース" },
+    { "id": "newsletter", "label": "✉️ ニュースレター" },
+    { "id": "youtube", "label": "▶️ YouTube" },
+    { "id": "dev", "label": "💻 開発トレンド" },
+    { "id": "x-links", "label": "𝕏 注目アカウント (リンク)" }
+  ],
+  "sources": [
+    {
+      "id": "itmedia-aiplus",
+      "name": "ITmedia AI+",
+      "category": "jp-news",
+      "type": "rss",
+      "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
+      "enabled": true
+    },
+    {
+      "id": "theverge",
+      "name": "The Verge",
+      "category": "global-news",
+      "type": "rss",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "filter": "ai",
+      "enabled": true
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch (AI)",
+      "category": "global-news",
+      "type": "rss",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "enabled": true
+    },
+    {
+      "id": "layerx-newsletter",
+      "name": "LayerX AI・LLM Newsletter",
+      "category": "newsletter",
+      "type": "rss",
+      "url": "https://layerxnews.substack.com/feed",
+      "enabled": false,
+      "note": "招待制(invite-only)のため公開RSSが取得できずデフォルトOFF。購読者として別途取得する場合のみ有効化。"
+    },
+    {
+      "id": "yt-ai-saborou",
+      "name": "AIでさぼろう",
+      "category": "youtube",
+      "type": "rss",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9AuyS7U4PxeDSNMJ2srarA",
+      "enabled": true
+    },
+    {
+      "id": "yt-genai-topic",
+      "name": "ジェネトピ｜AIラジオ",
+      "category": "youtube",
+      "type": "rss",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCL68L-bhupBuuVhAfCN8VlQ",
+      "enabled": true
+    },
+    {
+      "id": "github-trending",
+      "name": "GitHub Trending",
+      "category": "dev",
+      "type": "rss",
+      "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
+      "filter": "ai|llm|gpt|agent|machine learning|deep learning|diffusion|rag",
+      "enabled": true
+    },
+    {
+      "id": "hackernews-ai",
+      "name": "Hacker News (AI)",
+      "category": "dev",
+      "type": "hackernews",
+      "url": "https://hn.algolia.com/api/v1/search?query=AI&tags=story&numericFilters=points%3E80&hitsPerPage=20",
+      "enabled": true
+    },
+    {
+      "id": "zenn-ai",
+      "name": "Zenn (AIトピック)",
+      "category": "dev",
+      "type": "zenn",
+      "url": "https://zenn.dev/api/articles?topicname=ai&order=daily&count=20",
+      "enabled": true
+    },
+    {
+      "id": "qiita-ai",
+      "name": "Qiita (AIタグ)",
+      "category": "dev",
+      "type": "qiita",
+      "url": "https://qiita.com/api/v2/items?query=tag:AI&per_page=20",
+      "enabled": true
+    },
+    {
+      "id": "reddit-localllama",
+      "name": "Reddit r/LocalLLaMA",
+      "category": "dev",
+      "type": "reddit",
+      "url": "https://www.reddit.com/r/LocalLLaMA/top.json?t=day&limit=15",
+      "enabled": false,
+      "note": "Redditはクラウド(GitHub Actions)のIPから403で取得できないことが多いためデフォルトOFF。ローカル実行なら有効化可。"
+    },
+    {
+      "id": "reddit-machinelearning",
+      "name": "Reddit r/MachineLearning",
+      "category": "dev",
+      "type": "reddit",
+      "url": "https://www.reddit.com/r/MachineLearning/top.json?t=day&limit=15",
+      "enabled": false,
+      "note": "上記と同じ理由でデフォルトOFF。"
+    },
+    {
+      "id": "x-chatgptlb",
+      "name": "ChatGPT研究所",
+      "category": "x-links",
+      "type": "link",
+      "url": "https://x.com/ctgptlb",
+      "enabled": true
+    },
+    {
+      "id": "x-itm-aiplus",
+      "name": "ITmedia AI+ (X)",
+      "category": "x-links",
+      "type": "link",
+      "url": "https://x.com/itm_aiplus",
+      "enabled": true
+    },
+    {
+      "id": "x-suguru",
+      "name": "すぐるくん",
+      "category": "x-links",
+      "type": "link",
+      "url": "https://x.com/SuguruKun_ai",
+      "enabled": true
+    },
+    {
+      "id": "x-tetumemo",
+      "name": "テツメモ",
+      "category": "x-links",
+      "type": "link",
+      "url": "https://x.com/tetumemo",
+      "enabled": true
+    },
+    {
+      "id": "x-genai-topic",
+      "name": "ジェネトピ",
+      "category": "x-links",
+      "type": "link",
+      "url": "https://x.com/genai_topic",
+      "enabled": true
+    }
+  ]
+}
