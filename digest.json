@@ -1,9 +1,40 @@
 {
-  "generatedAt": "（毎朝Claudeルーティンが自動更新します）",
+  "generatedAt": "2026-06-14 13:19 JST",
   "items": [
     {
-      "headline": "ここに毎朝のAIダイジェストが入ります",
-      "summary": "Claudeのルーティンが毎朝Web検索し、X発信者の要点や重要トピックを日本語で要約してこの欄を自動更新します。これはサンプル表示です。"
+      "headline": "Microsoft・Googleがコーディング特化AIでAnthropic・OpenAIに対抗",
+      "summary": "MicrosoftとGoogleが開発者向けのコーディング特化モデルを相次いで投入し、Claude/GPT系が強いコーディング領域の競争が激化。Googleは開発者向けに月額100ドル規模のサブスクを提示すると報じられている。",
+      "link": "https://www.cnbc.com/2026/06/01/microsoft-and-google-take-on-anthropic-and-openai-in-ai-coding-models.html"
+    },
+    {
+      "headline": "Anthropic、インド進出と輸出規制を巡り動き",
+      "summary": "Anthropicが2026年中に初のインド拠点を開設する計画と報道。一方で新モデルのアクセスや米国の輸出規制を巡る議論も浮上し、AIを巡る地政学的な綱引きが顕在化している。",
+      "link": "https://seekingalpha.com/news/4502538-anthropic-to-open-first-india-office-in-2026-as-ai-battle-heats-up-reuters"
+    },
+    {
+      "headline": "Moonshot AI、コーディング向け「Kimi K2.7 Code」を公開",
+      "summary": "中国のMoonshot AIがコーディング特化の新モデル Kimi K2.7 Code を公開。オープン系モデルのコーディング性能の底上げが続いている。",
+      "link": "https://llm-stats.com/ai-news"
+    },
+    {
+      "headline": "KPMG、AI生成レポートをハルシネーションで撤回",
+      "summary": "KPMGがAI利用状況に関するレポートを、誤情報(ハルシネーション)が含まれていたとして撤回。生成AIの業務利用における検証プロセスの重要性が改めて問われている。",
+      "link": "https://llm-stats.com/ai-news"
+    },
+    {
+      "headline": "大手クラウド各社、自社株買いを抑えAI設備投資へ",
+      "summary": "米ハイパースケーラーが自社株買いを縮小し、AIデータセンター等への資本投下を拡大する動きが報じられた。AIインフラ投資の競争が一段と過熱している。",
+      "link": "https://llm-stats.com/ai-news"
+    },
+    {
+      "headline": "主要モデルの世代交代が進行（Gemini 3系・Claude上位モデル等）",
+      "summary": "GoogleのGemini 3系やAnthropicの上位モデルなど、各社のフラッグシップ更新が相次ぐ。多くのチャットサービスが料金を据え置いたまま基盤モデルを新世代へ切り替えている。",
+      "link": "https://llm-stats.com/llm-updates"
+    },
+    {
+      "headline": "Apple WWDC、Gemini搭載Siriと「Extensions」構想を発表",
+      "summary": "AppleがWWDCでGoogle Geminiを活用した新しいSiriと、複数のAIを選んで使えるExtensions構想を発表。iPhone上で外部AIを選択利用できる方向性が示された。",
+      "link": "https://www.buildfastwithai.com/blogs/ai-news-today-june-8-2026"
     }
   ]
 }
